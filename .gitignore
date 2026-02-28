@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+build/
+.vscode-test/
+*.vsix
+.DS_Store
+.env
+.env.local
+.vscode-test.mjs

@@ -1,0 +1,105 @@
+{
+  "name": "cognitive-guardrail",
+  "displayName": "",
+  "description": "A Cognitive Firewall for VS Code that ensures you understand code before you execute it.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:csharp",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:php",
+    "onLanguage:ruby",
+    "onLanguage:swift",
+    "onDebug",
+    "onCommand:cognitive-guardrail.exportTranscript",
+    "onView:cognitiveGuardrailMatrix"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cognitive-guardrail.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "cognitive-guardrail.exportTranscript",
+        "title": "Cognitive Guardrail: Export Mastery Transcript"
+      },
+      {
+        "command": "cognitive-guardrail.switchMode",
+        "title": "Cognitive Guardrail: Switch Mode"
+      },
+      {
+        "command": "cognitive-guardrail.toggleStrictDecorations",
+        "title": "Cognitive Guardrail: Toggle Highlights"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cognitive-guardrail-explorer",
+          "title": "Cognitive Guardrail",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "cognitive-guardrail-explorer": [
+        {
+          "id": "cognitiveGuardrailMatrix",
+          "name": "Understanding Matrix"
+        },
+        {
+          "type": "webview",
+          "id": "cognitiveGuardrailChat",
+          "name": "Guardrail Agent"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/pdfkit": "^0.17.5",
+    "@types/sqlite3": "^3.1.11",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.28",
+    "@langchain/google-genai": "^2.1.22",
+    "@langchain/ollama": "^1.2.5",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "ai": "^6.0.101",
+    "dotenv": "^17.3.1",
+    "pdfkit": "^0.17.2",
+    "sqlite3": "^5.1.7",
+    "tree-sitter-java": "^0.23.5",
+    "tree-sitter-wasms": "^0.1.11",
+    "web-tree-sitter": "^0.22.6"
+  }
+}
